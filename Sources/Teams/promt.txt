@@ -1,0 +1,170 @@
+ne code rien, juste comprend cd qui va suivre.
+On a:
+un bouton: LocalTeam   avec un handle sauvegarder dans "HWND LocalTeam_Hwnd"   et don id égale a "ID_LOAD_LOCAL_TEAM".
+un bouton: VisitorTeam avec un handle sauvegarder dans "HWND VisitorTeam_Hwnd" et don id égale a "ID_LOAD_VISITOR_TEAM". 
+
+But:
+Charger deux équipes de foot (équipe local et équipe des visiteurs) à partir des fichiers ".txt" sauvegarder avec la fonction "save_team(HWND)", dans
+un tableau dynamique "Tableau_Equipe":
+
+
+}
+
+std::vector<Joueur> Tableau_Equipe;
+
+Si tu as des remarques ou des idées, des explications. tu paux me les donner avant de commancer le codage.
+
+-------------------------------------------------------------------------------------------------------
+ne code rien. reponce a tes changement:
+struct Joueur
+{
+	int		Numero;
+	WCHAR	Nom[256] = { 0 };
+};
+
+std::vector<Joueur> Equipe_Local;
+std::vector<Joueur> Equipe_Visiteurs;
+
+- le coach tient dans la case [0] du tableau.
+- pas de joueur ou coach sans numero, une érreure doit étre activer et écheque du chargement.
+
+pour la "Relecture ou affichage après chargement" sera traiter dans une autre section(fonction), a laisser pour le moment.
+
+il y a autre chose a dire.
+---------------------------------------------------------------------------------------------------------------------
+ne code rien
+
+écheque du chargement si:
+- si le coach n'a pas 0 ( le fichier doit commencer par 0:nom, c'est la premiere ligne. )
+- Si une ligne n'a pas de numéro.
+- Si dans une ligne il y a pas de ":"
+- en general si la ligne n'est pas conforme a numero:nom
+- ne pas chercher si un numero a un doublon ( on laisse la responsabilité à l'utilisateur de verifier et re-editer le fichier pour corriger)
+
+il y a autre chose?
+---------------------------------------------------------------------------------------------------------------
+ne code rien.
+
+- oui refuser le chargement si Nom vide après : : si une ligne est 0: ou 7: sans nom après les deux-points.
+
+- si Numéro non numérique ou négatif, écheque du chargement.
+
+- Lignes vides, on passe a la suivante pas d'echeque.
+
+oui pour conserver le nom du fichier (sans .txt) pour Equipe_Local et Equipe_Visiteurs.
+
+il y a autre chose?
+------------------------------------------------------------------
+ne code rien.
+je m'auccupe de l'emplacement des declaration.
+tu mes tous ces regles dans une liste.
+-----------------------------------------------------------------------
+ne code rien.
+j'ai une idée. on cré une fonction: bool Charger_Equipe(int).
+cette fonction prend en charge un int de valeur:
+	#define ID_LOAD_LOCAL_TEAM		136
+	#define ID_LOAD_VISITOR_TEAM	137
+qui representent les Identifiants des boutons "HWND LocalTeam_Hwnd" et "HWND VisitorTeam_Hwnd"
+dans la fonction CALLBACK de gestion des evenement windows on a:
+	
+	...
+	case WM_COMMAND:
+    {
+		int wmId = LOWORD(wParam);
+		switch (wmId)
+		{
+			case ID_LOAD_LOCAL_TEAM:
+			case ID_LOAD_VISITOR_TEAM:
+			{
+				bool resultat = Charger_Equipe(wmId);
+				if( resultat == false )
+				{
+					// traitement de l'erreure a definir ulterieurement.
+				}
+			}
+			return 0;
+		}
+	}
+	... etc
+
+tu dit quoi, c bien ou pas ?
+-------------------------------------------------------------
+ne code pas.
+donne moi ton avis sur cette structure proposée de la fonction Charger_Equipe:
+
+bool Charger_Equipe(int bouton)
+{
+	switch (bouton)
+	{
+		case ID_LOAD_LOCAL_TEAM:
+		{
+			// some thing
+		}
+		break;
+		case ID_LOAD_VISITOR_TEAM:
+		{
+			// some thing;
+		}
+		break;
+		default:
+		{
+			// erreure, id non valide
+		}
+		return false;
+	}
+
+	charger fichier qui se trove dans le repertoit "Teams" avec une fenetre pop-up.
+	charger dans "std::vector<Joueur> Equipe_Local" ou "std::vector<Joueur> Equipe_Visiteurs".
+	
+	retour true si tous va bien sinon retourne false.
+}
+------------------------------------------------------------------------------------------
+REGLES:
+
+1 - Structure et tableaux :
+
+	*	Utiliser struct Joueur avec int Numero; et WCHAR Nom[256] = { 0 }; (avec point-virgule final).
+		struct Joueur
+		{
+			int		Numero;
+			WCHAR	Nom[256] = { 0 };
+		};
+
+	*	Stocker les deux équipes dans deux vecteurs distincts :
+			std::vector<Joueur> Equipe_Local;
+			std::vector<Joueur> Equipe_Visiteurs;.
+
+	*	Conserver le nom du fichier (sans l'extension .txt) pour l'équipe locale et pour l'équipe visiteuse.
+	
+	*	
+
+2 - Position du coach :
+
+	*	Le coach occupe obligatoirement l'indice [0] du vecteur (0:NomCoach).
+	
+	*	La première ligne non vide du fichier doit impérativement correspondre au coach avec le numéro 0.
+	
+3 - Format et validation des lignes :
+
+	*	Chaque ligne non vide doit respecter le format numero:nom (présence obligatoire du caractère :).
+	
+	*	Le numéro est obligatoire et doit être un entier positif ou nul (0 pour le coach ; entier >= 0 pour les joueurs, sans numéro négatif ni non numérique).
+	
+	*	Le nom après : est obligatoire (échec si vide, par exemple 0: ou 7:).
+	
+	*	Les doublons de numéros ne sont pas vérifiés (laissé à la responsabilité de l'utilisateur).
+
+4 - Lignes vides et fins de ligne :
+
+	*	Ignorer les lignes vides et passer à la ligne suivante sans faire échouer le chargement (et gérer proprement les retours \r / encodage UTF-8).
+
+5 - Gestion des erreurs et nettoyage :
+
+	*	En cas d'erreur de format ou de validation, déclencher une erreur, vider le vecteur cible pour ne pas laisser un chargement partiel, et faire échouer le chargement (false).
+
+	*	Vider le vecteur cible au début de chaque chargement avant d'ajouter les nouvelles entrées.
+
+Périmètre :
+
+	*	Ne pas inclure dans cette étape la relecture ou l'affichage des données après chargement.
+---------------------------------------------------------------------------------------------------------------------------

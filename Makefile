@@ -1,26 +1,33 @@
-# Exemple de Makefile simple:
 all:
-	i686-w64-mingw32-g++ \
+	i686-w64-mingw32-g++ -std=c++17 \
 		-DUNICODE -D_UNICODE \
-		"Globals & Functions/globale_variables.cpp" \
-		"Globals & Functions/Logging.cpp" \
-		"Globals & Functions/myFunctions.cpp" \
-		myButtons/Boutons.cpp \
-		mySurface.cpp \
-		myFont.cpp \
-		"Draw Functions/Draw_Info_Zone.cpp" \
-		"Draw Functions/two_screens.cpp" \
-		"Draw Functions/Draw_Down_Section.cpp" \
-		Interface_Design/Interfaces.cpp	\
-		Interface_Design/Calculate_Interface.cpp \
-		Interface_Design/Calculate_Main_Interface.cpp \
-		"Interface_Design/Calculate_Teams_Interface.cpp" \
-		Teams/Teams.cpp \
-		Teams/create_player_inputs.cpp \
-		Teams/destroy_player_inputs.cpp \
-		Teams/save_team.cpp \
-		Teams/Move_player_inputs.cpp \
-		main.cpp \
-		ControlProcedure.cpp \
-		ProgramProcedure.cpp \
-		-o ../Executable/Overlay_Reboot.exe -lgdi32 -lcomctl32 -mwindows -static -static-libgcc -municode
+		"Sources/Teams/Charger_Equipe.cpp" \
+		"Sources/Globals_and_Functions/global_variables.cpp" \
+		"Sources/Globals_and_Functions/Logging.cpp" \
+		"Sources/Globals_and_Functions/myFunctions.cpp" \
+		"Sources/myButtons/Boutons.cpp" \
+		"Sources/mySurface.cpp" \
+		"Sources/myFont.cpp" \
+		"Sources/Draw_Functions/Draw_Info_Zone.cpp" \
+		"Sources/Draw_Functions/two_screens.cpp" \
+		"Sources/Draw_Functions/Draw_Down_Section.cpp" \
+		"Sources/Interface_Design/Interfaces.cpp" \
+		"Sources/Interface_Design/Calculate_Interface.cpp" \
+		"Sources/Interface_Design/Calculate_Main_Interface.cpp" \
+		"Sources/Interface_Design/Calculate_Teams_Interface.cpp" \
+		"Sources/Teams/Teams.cpp" \
+		"Sources/Teams/create_player_inputs.cpp" \
+		"Sources/Teams/destroy_player_inputs.cpp" \
+		"Sources/Teams/save_team.cpp" \
+		"Sources/Teams/Move_player_inputs.cpp" \
+		"Sources/main.cpp" \
+		"Sources/ControlProcedure.cpp" \
+		"Sources/ProgramProcedure.cpp" \
+		"Sources/Draw_Functions/DrawTeams.cpp" \
+		"Sources/Standalone_Functions/Interface_Rebuild.cpp" \
+		"Sources/Score/Score.cpp" \
+		"Sources/Teams/Show_player_inputs.cpp" \
+		"Sources/Teams/Load_Team.cpp" \
+		"Sources/Teams/Clear_Text.cpp" \
+		"Sources/Teams/Menu_Teams.cpp" \
+		-o Bin/Overlay.exe -lgdi32 -lcomctl32 -lcomdlg32 -mwindows -static -static-libgcc -municode

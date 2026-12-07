@@ -1,0 +1,134 @@
+# Makefile pour Windows (natif) avec Sources/ et Objects/
+
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -MMD -MP -DUNICODE -D_UNICODE -mwindows -static -static-libgcc -municode
+LDFLAGS = -lgdi32 -lcomctl32
+
+# Liste de tous les fichiers objets (.o) pointant vers le dossier Objects/
+OBJS = \
+    Objects/global_variables.o \
+    Objects/Logging.o \
+    Objects/myFunctions.o \
+    Objects/Boutons.o \
+    Objects/mySurface.o \
+    Objects/myFont.o \
+    Objects/Draw_Info_Zone.o \
+    Objects/two_screens.o \
+    Objects/Draw_Down_Section.o \
+    Objects/Interfaces.o \
+    Objects/Calculate_Interface.o \
+    Objects/Calculate_Main_Interface.o \
+    Objects/Calculate_Teams_Interface.o \
+    Objects/Teams.o \
+    Objects/create_player_inputs.o \
+    Objects/destroy_player_inputs.o \
+    Objects/save_team.o \
+    Objects/Move_player_inputs.o \
+    Objects/Clear_Text.o \
+    Objects/main.o \
+    Objects/ControlProcedure.o \
+    Objects/ProgramProcedure.o \
+	Objects/DrawTeams.o \
+	Objects/Interface_Rebuild.o \
+	Objects/Score.o \
+	Objects/Show_player_inputs.o \
+	Objects/Load_Team.o
+
+TARGET = Bin/Overlay.exe
+
+all:
+	if not exist "Bin" mkdir "Bin"
+	if not exist "Objects" mkdir "Objects"
+	$(MAKE) $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CXX) $(OBJS) -o $(TARGET) $(CXXFLAGS) $(LDFLAGS)
+
+# Règles individuelles : lit depuis Sources/ et compile vers Objects/
+
+Objects/Clear_Text.o: Sources/Teams/Clear_Text.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/Clear_Text.cpp -o $@
+
+Objects/Load_Team.o: Sources/Teams/Load_Team.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/Load_Team.cpp -o $@
+
+Objects/Show_player_inputs.o: Sources/Teams/Show_player_inputs.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/Show_player_inputs.cpp -o $@
+
+Objects/Score.o: Sources/Score/Score.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Score/Score.cpp -o $@
+
+Objects/Interface_Rebuild.o: Sources/Standalone_Functions/Interface_Rebuild.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Standalone_Functions/Interface_Rebuild.cpp -o $@
+
+Objects/DrawTeams.o: Sources/Draw_Functions/DrawTeams.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Draw_Functions/DrawTeams.cpp -o $@
+
+Objects/global_variables.o: Sources/Globals_and_Functions/global_variables.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Globals_and_Functions/global_variables.cpp -o $@
+
+Objects/Logging.o: Sources/Globals_and_Functions/Logging.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Globals_and_Functions/Logging.cpp -o $@
+
+Objects/myFunctions.o: Sources/Globals_and_Functions/myFunctions.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Globals_and_Functions/myFunctions.cpp -o $@
+
+Objects/Boutons.o: Sources/myButtons/Boutons.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/myButtons/Boutons.cpp -o $@
+
+Objects/mySurface.o: Sources/mySurface.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/mySurface.cpp -o $@
+
+Objects/myFont.o: Sources/myFont.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/myFont.cpp -o $@
+
+Objects/Draw_Info_Zone.o: Sources/Draw_Functions/Draw_Info_Zone.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Draw_Functions/Draw_Info_Zone.cpp -o $@
+
+Objects/two_screens.o: Sources/Draw_Functions/two_screens.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Draw_Functions/two_screens.cpp -o $@
+
+Objects/Draw_Down_Section.o: Sources/Draw_Functions/Draw_Down_Section.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Draw_Functions/Draw_Down_Section.cpp -o $@
+
+Objects/Interfaces.o: Sources/Interface_Design/Interfaces.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Interface_Design/Interfaces.cpp -o $@
+
+Objects/Calculate_Interface.o: Sources/Interface_Design/Calculate_Interface.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Interface_Design/Calculate_Interface.cpp -o $@
+
+Objects/Calculate_Main_Interface.o: Sources/Interface_Design/Calculate_Main_Interface.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Interface_Design/Calculate_Main_Interface.cpp -o $@
+
+Objects/Calculate_Teams_Interface.o: Sources/Interface_Design/Calculate_Teams_Interface.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Interface_Design/Calculate_Teams_Interface.cpp -o $@
+
+Objects/Teams.o: Sources/Teams/Teams.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/Teams.cpp -o $@
+
+Objects/create_player_inputs.o: Sources/Teams/create_player_inputs.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/create_player_inputs.cpp -o $@
+
+Objects/destroy_player_inputs.o: Sources/Teams/destroy_player_inputs.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/destroy_player_inputs.cpp -o $@
+
+Objects/save_team.o: Sources/Teams/save_team.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/save_team.cpp -o $@
+
+Objects/Move_player_inputs.o: Sources/Teams/Move_player_inputs.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/Teams/Move_player_inputs.cpp -o $@
+
+Objects/main.o: Sources/main.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/main.cpp -o $@
+
+Objects/ControlProcedure.o: Sources/ControlProcedure.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/ControlProcedure.cpp -o $@
+
+Objects/ProgramProcedure.o: Sources/ProgramProcedure.cpp
+	$(CXX) $(CXXFLAGS) -c Sources/ProgramProcedure.cpp -o $@
+
+clean:
+	del Objects\*.o Objects\*.d $(TARGET)
+
+# Inclusion automatique des dépendances en ciblant la variable OBJS (qui pointe vers Objects/)
+-include $(OBJS:.o=.d)

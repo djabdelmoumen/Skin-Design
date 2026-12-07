@@ -1,0 +1,43 @@
+#include "Interfaces.hpp"
+void Calculate_Teams_Interface()
+{
+	// --- 1 Retreiving Main (Control) Window Width & Height:
+	RECT Rect;
+	GetClientRect(hwnd_CONTROL, &Rect);
+	int CLIENT_WIDTH_CONTROL  = Rect.right  - Rect.left;
+	int CLIENT_HEIGHT_CONTROL = Rect.bottom - Rect.top;
+
+	int Hauteur;
+
+	// --- 2 Calcule Barre de Menu:
+	//BOUTTON[ID_BTN_HOME].getDimensions(Largeur, Hauteur);
+	
+	//Largeur = 100;
+	Hauteur = 30;
+
+	INTERFACE_RECTANGLE[MENU_BAR].left   = MARGIN;
+	INTERFACE_RECTANGLE[MENU_BAR].top    = MARGIN;
+	INTERFACE_RECTANGLE[MENU_BAR].right  = CLIENT_WIDTH_CONTROL - MARGIN;
+	INTERFACE_RECTANGLE[MENU_BAR].bottom = INTERFACE_RECTANGLE[MENU_BAR].top + Hauteur;
+
+	// TEAMS_SECTION:
+	INTERFACE_RECTANGLE[TEAMS_SECTION].left	  = MARGIN;
+	INTERFACE_RECTANGLE[TEAMS_SECTION].top	  = INTERFACE_RECTANGLE[MENU_BAR].bottom + MARGIN;
+	INTERFACE_RECTANGLE[TEAMS_SECTION].right  = CLIENT_WIDTH_CONTROL  - MARGIN;
+	INTERFACE_RECTANGLE[TEAMS_SECTION].bottom = CLIENT_HEIGHT_CONTROL - MARGIN;
+	
+	// TEAMS_FORMULAR:
+	int Player_imputs_Width = 110 + MARGIN + 200;
+	INTERFACE_RECTANGLE[TEAMS_FORMULAR].left	= (int)((CLIENT_WIDTH_CONTROL - Player_imputs_Width)/2.0);
+	INTERFACE_RECTANGLE[TEAMS_FORMULAR].top		= INTERFACE_RECTANGLE[TEAMS_SECTION].top + MARGIN;
+	INTERFACE_RECTANGLE[TEAMS_FORMULAR].right	= INTERFACE_RECTANGLE[TEAMS_FORMULAR].left + Player_imputs_Width;
+	INTERFACE_RECTANGLE[TEAMS_FORMULAR].bottom	= INTERFACE_RECTANGLE[TEAMS_SECTION].bottom - MARGIN;
+
+
+	// Buttons Positionning:
+	
+	// ID_BTN_HOME:
+	//x = INTERFACE_RECTANGLE[MENU_BAR].left;
+	//y = INTERFACE_RECTANGLE[MENU_BAR].top;
+	//BOUTTON[ID_BTN_HOME].Move(x,y);
+}
